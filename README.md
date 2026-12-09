@@ -162,4 +162,17 @@ After installing **Emi** on your device, open the companion app once to complete
 
 ## 📄 License
 
-This project is open-source and available under the **MIT License**. Feel free to fork, customize themes, and adapt the widgets for your own Android setup.
+This project is licensed under the **PolyForm Noncommercial License 1.0.0**, with additional attribution requirements.
+
+- Free for personal and non-commercial use.
+- Modification and redistribution are permitted for non-commercial purposes.
+- Commercial use, sale, or monetization is prohibited without prior written permission from the original author.
+- Proper credit to the original author must be preserved in any project using this software or any part of it.
+
+**Original Author:** White-Wolf-dv
+
+**Original Repository:** [[Emi]](https://github.com/White-Wolf-dv/Emi-Widget)
+
+See the [LICENSE](./LICENSE) file for the complete license terms and additional attribution requirements.
+
+© 2026 White-Wolf-dv. All rights reserved.
