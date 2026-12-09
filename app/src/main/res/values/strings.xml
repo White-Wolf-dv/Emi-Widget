@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Emi</string>
+    <string name="widget_analog_calendar_name">Emi Clock &amp; Calendar</string>
+    <string name="widget_digital_controls_name">Emi Dashboard</string>
+    <string name="widget_battery_wave_name">Emi Battery Wave</string>
+    <string name="widget_music_player_name">Emi Music Player</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="app_bg">#090E17</color>
+    <color name="widget_bg_dark">#EB0F1724</color>
+    <color name="widget_stroke">#26FFFFFF</color>
+    <color name="widget_divider">#1E293B</color>
+
+    <color name="text_primary">#F8FAFC</color>
+    <color name="text_secondary">#94A3B8</color>
+
+    <color name="accent_blue">#1677FF</color>
+    <color name="accent_green">#30D158</color>
+    <color name="toggle_inactive">#323B4B</color>
+</resources>

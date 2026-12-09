@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+
+    <!-- Needed on Android 11+ to discover installed music apps for the widget picker -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.APP_MUSIC" />
+        </intent>
+        <intent>
+            <action android:name="android.media.browse.MediaBrowserService" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MEDIA_BUTTON" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="true"
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Emi">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Direct Quick Toggle Handler (Bluetooth & Silent Mode) -->
+        <receiver
+            android:name=".QuickToggleReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.emi.widgets.ACTION_TOGGLE_BLUETOOTH" />
+                <action android:name="com.emi.widgets.ACTION_TOGGLE_SILENT" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Widget 1: Analog Clock & Dual Calendar -->
+        <receiver
+            android:name=".AnalogCalendarWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_analog_calendar_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/analog_calendar_widget_info" />
+        </receiver>
+
+        <!-- Widget 2: Digital Clock, Battery & Quick Controls -->
+        <receiver
+            android:name=".DigitalClockControlsWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_digital_controls_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
+                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED" />
+                <action android:name="android.intent.action.BATTERY_LOW" />
+                <action android:name="android.intent.action.BATTERY_OKAY" />
+                <action android:name="android.intent.action.USER_PRESENT" />
+                <action android:name="android.media.RINGER_MODE_CHANGED" />
+                <action android:name="android.net.wifi.WIFI_STATE_CHANGED" />
+                <action android:name="android.bluetooth.adapter.action.STATE_CHANGED" />
+                <action android:name="com.emi.widgets.ACTION_REFRESH_SYSTEM" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/digital_clock_controls_widget_info" />
+        </receiver>
+
+        <!-- Widget 3: Battery Wave & Quick Controls -->
+        <receiver
+            android:name=".BatteryWaveWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_battery_wave_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
+                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED" />
+                <action android:name="android.intent.action.BATTERY_LOW" />
+                <action android:name="android.intent.action.BATTERY_OKAY" />
+                <action android:name="android.intent.action.USER_PRESENT" />
+                <action android:name="android.media.RINGER_MODE_CHANGED" />
+                <action android:name="android.net.wifi.WIFI_STATE_CHANGED" />
+                <action android:name="android.bluetooth.adapter.action.STATE_CHANGED" />
+                <action android:name="com.emi.widgets.ACTION_REFRESH_SYSTEM" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/battery_wave_widget_info" />
+        </receiver>
+
+        <!-- Widget 4: Music Player -->
+        <receiver
+            android:name=".MusicPlayerWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_music_player_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.emi.widgets.ACTION_MEDIA_PLAY_PAUSE" />
+                <action android:name="com.emi.widgets.ACTION_MEDIA_NEXT" />
+                <action android:name="com.emi.widgets.ACTION_MEDIA_PREV" />
+                <action android:name="com.emi.widgets.ACTION_MEDIA_OPEN" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/music_player_widget_info" />
+        </receiver>
+
+        <!-- Notification Listener Service for Real-Time Media Control -->
+        <service
+            android:name=".MediaNotificationListenerService"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+    </application>
+</manifest>
