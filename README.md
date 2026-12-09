@@ -10,6 +10,8 @@
 # Android Home Screen Widget Suite
    
 </div>
+
+
   
 <div align="center">
 
@@ -24,6 +26,11 @@
 </div>
 
 ---
+<div align="center">
+  
+  <img src="https://github.com/White-Wolf-dv/Emi-Widget/blob/main/Emi.png" alt="Emi" width="500" />
+  
+</div>
 
 ## 📖 Overview
 
@@ -57,6 +64,11 @@ Emi includes **4 bespoke home screen widgets**, each engineered for clarity, res
 * **Adaptive Health Color Coding:** Automatically shifts wave colors based on battery thresholds (Emerald Green for normal/charging, Amber below 30%, Crimson below 15%) alongside 4 compact quick-toggle icons.
 
 ---
+<div align="center">
+  
+  <img src="https://github.com/White-Wolf-dv/White-Wolf-dv/blob/main/Gif/127.gif" alt="preview" width="500" />
+  
+</div>
 
 ## 🎨 Design System & Tokens
 
@@ -120,6 +132,12 @@ Emi/
 * **Localization & Calendars:** Built-in `android.icu.util.Calendar` (`@calendar=persian`) requiring zero external dependencies.
 
 ---
+
+<div align="center">
+  
+  <img src="https://github.com/White-Wolf-dv/White-Wolf-dv/blob/main/Gif/59.gif" alt="preview" width="500" />
+  
+</div>
 
 ## 🚀 Building the APK
 
